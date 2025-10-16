@@ -1,0 +1,811 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الحرمين - تشكيل كامل  </title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #1abc9c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --white: #ffffff;
+            --gray: #95a5a6;
+            --light-gray: #f8f9fa;
+            --border: #ddd;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            direction: rtl;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: var(--white);
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-left: 1rem;
+            border: 3px solid var(--white);
+        }
+
+        .company-info {
+            text-align: right;
+            flex-grow: 1;
+        }
+
+        .company-name {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .slogan {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Navigation */
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            background: var(--white);
+            padding: 0.8rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 99;
+            display: flex;
+            justify-content: center;
+            border-bottom: 3px solid var(--accent);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-item a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+            .nav-item a:hover, .nav-item a.active {
+                background-color: var(--secondary);
+                color: var(--white);
+            }
+
+        .nav-icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Brand Icons */
+        .brands {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            padding: 2rem 1rem;
+            flex-wrap: wrap;
+            background-color: var(--white);
+            margin: 1rem auto;
+            max-width: 1200px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .brand-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--border);
+            transition: transform 0.3s;
+        }
+
+            .brand-icon:hover {
+                transform: scale(1.1);
+            }
+
+        /* Search Bar */
+        .search-container {
+            max-width: 1200px;
+            margin: 1rem auto;
+            padding: 1rem;
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+            .search-container input {
+                flex-grow: 1;
+                padding: 0.8rem 1rem;
+                border: 1px solid var(--border);
+                border-radius: 5px;
+                font-size: 1rem;
+                text-align: right; /* For RTL */
+            }
+
+                .search-container input:focus {
+                    outline: none;
+                    border-color: var(--secondary);
+                    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+                }
+
+        .search-results {
+            max-width: 1200px;
+            margin: 0 auto 2rem auto;
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 1rem;
+            display: none; /* Hidden by default */
+        }
+
+            .search-results .product-grid {
+                border-top: none;
+            }
+
+        /* Sections */
+        .section {
+            padding: 2rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            color: var(--primary);
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent);
+            display: inline-block;
+            width: 100%;
+        }
+
+        /* Product Display - Excel-like Layout */
+        .brand-section {
+            margin-bottom: 2.5rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .brand-header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: var(--white);
+            padding: 1rem;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .brand-logo {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            object-fit: contain;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .product-item {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            transition: background-color 0.2s, transform 0.2s;
+            font-size: 1rem; /* Default font size */
+        }
+
+            .product-item:nth-child(even) {
+                background-color: var(--light-gray);
+            }
+
+            .product-item:hover {
+                background-color: #e3f2fd;
+                transform: scale(1.02);
+            }
+
+            .product-item:last-child {
+                border-bottom: none;
+            }
+
+            .product-item::before {
+                content: none; /* إزالة الإيموجي الافتراضي */
+            }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: var(--white);
+            padding: 2rem 1rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .whatsapp-btn {
+            background-color: #25D366;
+            color: var(--white);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 1rem 0;
+            transition: all 0.3s;
+        }
+
+            .whatsapp-btn:hover {
+                background-color: #128C7E;
+                transform: translateY(-2px);
+            }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+        }
+
+            .social-link:hover {
+                background-color: rgba(255, 255, 255, 0.3);
+                transform: scale(1.1);
+            }
+
+            .social-link img {
+                width: 20px;
+                height: 20px;
+            }
+
+        .encouraging {
+            font-style: italic;
+            margin: 1rem 0;
+            font-size: 1.1rem;
+        }
+
+        .designer {
+            margin-top: 2rem;
+            opacity: 0.9;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 1rem;
+        }
+
+            .designer a {
+                color: var(--accent);
+                text-decoration: none;
+                font-weight: bold;
+            }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .logo-container {
+                justify-content: center;
+                margin-bottom: 1rem;
+            }
+
+            .company-info {
+                text-align: center;
+            }
+
+            .nav-menu {
+                gap: 0.8rem;
+            }
+
+            .nav-item a {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.9rem;
+            }
+
+            .brand-icon {
+                width: 50px;
+                height: 50px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+
+            .company-name {
+                font-size: 1.8rem;
+            }
+
+            .product-item {
+                font-size: 0.9rem; /* Smaller font for items on medium screens */
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-menu {
+                gap: 0.5rem;
+                flex-wrap: wrap;
+            }
+
+            .nav-item a {
+                justify-content: center;
+            }
+
+            .brands {
+                gap: 1rem;
+            }
+
+            .brand-icon {
+                width: 40px;
+                height: 40px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); /* Two columns on small screens */
+            }
+
+            .product-item {
+                font-size: 0.8rem; /* Even smaller font for items on small screens */
+                padding: 0.6rem 0.8rem;
+            }
+
+                .product-item::before {
+                    font-size: 1rem; /* Smaller icon */
+                    margin-left: 0.3rem;
+                }
+
+            .search-container input {
+                font-size: 0.9rem;
+                padding: 0.6rem 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="animate-fade-up">
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="logo.jpg" alt="شعار الحرمين" class="logo">
+            </div>
+            <div class="company-info">
+                <h1 class="company-name">الحرمين</h1>
+                <p class="slogan">شريكك الموثوق في استيراد قطع الغيار</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="sticky-nav">
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="#screens" class="active" onclick="scrollToSection('screens')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M21 16H3V4H21M21 2H3C1.89 2 1 2.89 1 4V16C1 17.1 1.89 18 3 18H10V20H8V22H16V20H14V18H21C22.1 18 23 17.1 23 16V4C23 2.89 22.1 2 21 2Z" />
+                    </svg>
+                    الشاشات 📱
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#batteries" onclick="scrollToSection('batteries')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M16,12C16,10.89 15.1,10 14,10H10V8H14V6H10V2H8V6H4C2.9,6 2,6.9 2,8V16C2,17.1 2.9,18 4,18H14C15.1,18 16,17.1 16,16V14H14V16H4V8H14V10H16V12Z" />
+                    </svg>
+                    البطاريات 🔋
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#flexes" onclick="scrollToSection('flexes')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z" />
+                    </svg>
+                    فلاته شحن ⚡
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#other" onclick="scrollToSection('other')">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20,6C20.58,6 21.05,6.2 21.42,6.59C21.8,7 22,7.45 22,8V19C22,19.55 21.8,20 21.42,20.41C21.05,20.8 20.58,21 20,21H4C3.42,21 2.95,20.8 2.58,20.41C2.2,20 2,19.55 2,19V8C2,7.45 2.2,7 2.58,6.59C2.95,6.2 3.42,6 4,6H8V4C8,3.42 8.2,2.95 8.58,2.58C8.95,2.2 9.42,2 10,2H14C14.58,2 15.05,2.2 15.42,2.58C15.8,2.95 16,3.42 16,4V6H20M4,8V19H20V8H4M14,6V4H10V6H14Z" />
+                    </svg>
+                    قطع أخرى 🛠️
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Brand Icons -->
+    <div class="brands animate-fade-up">
+        <img src="p1.jpg" alt="شعار مورد 1" class="brand-icon">
+        <img src="p2.jpg" alt="شعار مورد 2" class="brand-icon">
+        <img src="p3.jpg" alt="شعار مورد 3" class="brand-icon">
+        <img src="p4.jpg" alt="شعار مورد 4" class="brand-icon">
+        <!--<img src="p5.jpg" alt="شعار مورد 5" class="brand-icon">
+        <img src="p6.jpg" alt="شعار مورد 6" class="brand-icon">
+        <img src="p7.jpg" alt="شعار مورد 7" class="brand-icon">
+        <img src="p8.jpg" alt="شعار مورد 8" class="brand-icon">-->
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-container animate-fade-up">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="color: var(--primary);">
+            <path d="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L19.7,19L18.29,20.41L13.03,15.15C11.89,16.12 10.41,16.71 8.79,16.71C5.16,16.71 2,13.55 2,9.5C2,5.45 5.16,2.29 9.5,2.29M9.5,4.29C6.21,4.29 3.5,7 3.5,9.5C3.5,12 6.21,14.71 9.5,14.71C12.79,14.71 15.5,12 15.5,9.5C15.5,7 12.79,4.29 9.5,4.29Z" />
+        </svg>
+        <input type="text" id="searchInput" placeholder="🔍 ابحث عن منتج معين..." oninput="searchProducts()">
+    </div>
+
+    <!-- Search Results Section -->
+    <div id="searchResults" class="search-results animate-fade-up">
+        <div class="product-grid" id="searchResultsGrid">
+            <!-- Search results will be rendered here -->
+        </div>
+        <p id="noResultsMessage" style="text-align: center; padding: 1rem; display: none;">لا توجد نتائج مطابقة.</p>
+    </div>
+
+    <!-- Sections -->
+    <section id="screens" class="section animate-fade-up">
+        <h2>الشاشات 📱</h2>
+        <div id="screens-content"></div>
+    </section>
+
+    <section id="batteries" class="section animate-fade-up">
+        <h2>البطاريات 🔋</h2>
+        <div id="batteries-content"></div>
+    </section>
+
+    <section id="flexes" class="section animate-fade-up">
+        <h2>فلاته الشحن ⚡</h2>
+        <div id="flexes-content"></div>
+    </section>
+
+    <section id="other" class="section animate-fade-up">
+        <h2>قطع أخرى 🛠️</h2>
+        <div id="other-content">
+            <p style="text-align: center; padding: 2rem;">سيتم إضافة المزيد من القطع قريباً... 🚀</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <a href="https://wa.me/+201154939027" class="whatsapp-btn" target="_blank">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.04 14.69 2 12.04 2ZM12.05 19.75C10.65 19.75 9.29 19.35 8.1 18.59L7.84 18.43L5.15 19.13L5.86 16.53L5.68 16.26C4.83 15 4.38 13.5 4.38 11.92C4.38 7.73 7.82 4.29 12.03 4.29C14.24 4.29 16.28 5.28 17.72 6.72C19.16 8.16 20.15 10.2 20.15 12.41C20.14 16.61 16.7 20.05 12.5 20.05H12.05V19.75Z" />
+            </svg>
+            تواصل عبر واتساب 💬
+        </a>
+
+        <div class="designer">
+            <p>
+                <strong>تصميم وتطوير: <a href="https://asamy.netlify.app" target="_blank">أحمد سامي</a> ❤</strong>
+            </p>
+            <div class="social-links">
+                <a href="https://wa.me/+201154939027" target="_blank" class="social-link">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+                </a>
+                <a href="https://www.instagram.com/ahmed_saamy1" target="_blank" class="social-link">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram">
+                </a>
+                <a href="https://www.facebook.com/share/1C4c6CxGZw/" target="_blank" class="social-link">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook">
+                </a>
+                <a href="mailto:a.sami.devx@gmail.com" target="_blank" class="social-link">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Gmail_icon_%282020%29.svg" alt="Gmail">
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dummy Data
+        const data = {
+            screens: {
+                iPhone: [
+                    "iPhone 15 Pro Max OLED Original", "iPhone 15 Pro OLED Original", "iPhone 15 Plus OLED Original", "iPhone 15 OLED Original",
+                    "iPhone 14 Pro Max OLED Original", "iPhone 14 Pro OLED Original", "iPhone 14 Plus OLED Original", "iPhone 14 OLED Original",
+                    "iPhone 13 Pro Max OLED Original", "iPhone 13 Pro OLED Original", "iPhone 13 Mini OLED Original",
+                    "iPhone 12 Pro Max OLED Original", "iPhone 12 Pro OLED Original", "iPhone 12 Mini OLED Original",
+                    "iPhone 11 Pro Max OLED Original", "iPhone 11 Pro OLED Original", "iPhone XS Max OLED Original",
+                    "iPhone XS OLED Original", "iPhone X OLED Original", "iPhone SE 2022 LCD Original"
+                ],
+                Samsung: [
+                    "Samsung S24 Ultra AMOLED Original", "Samsung S24 Plus AMOLED Original", "Samsung S24 AMOLED Original",
+                    "Samsung S23 Ultra AMOLED Original", "Samsung S23 Plus AMOLED Original", "Samsung S23 AMOLED Original",
+                    "Samsung S22 Ultra AMOLED Original", "Samsung S22 Plus AMOLED Original", "Samsung S22 AMOLED Original",
+                    "Samsung S21 Ultra AMOLED Original", "Samsung S21 Plus AMOLED Original", "Samsung S21 AMOLED Original",
+                    "Samsung Note 20 Ultra AMOLED Original", "Samsung Note 20 AMOLED Original", "Samsung A74 Super AMOLED Original",
+                    "Samsung A54 Super AMOLED Original", "Samsung A34 Super AMOLED Original", "Samsung A24 LCD Original",
+                    "Samsung M54 Super AMOLED Original", "Samsung M34 Super AMOLED Original"
+                ],
+                Oppo: [
+                    "Oppo Find X7 Ultra OLED Original", "Oppo Reno 11 Pro OLED Original", "Oppo Reno 10 Pro OLED Original",
+                    "Oppo Reno 9 Pro OLED Original", "Oppo Reno 8 Pro OLED Original", "Oppo A98 LCD Original",
+                    "Oppo A78 LCD Original", "Oppo A58 LCD Original", "Oppo F23 LCD Original", "Oppo K11 LCD Original"
+                ],
+                Huawei: [
+                    "Huawei Mate 60 Pro OLED Original", "Huawei Mate 50 Pro OLED Original", "Huawei Mate 40 Pro OLED Original",
+                    "Huawei Mate 30 Pro OLED Original", "Huawei P60 Pro OLED Original", "Huawei P50 Pro OLED Original",
+                    "Huawei P40 Pro OLED Original", "Huawei Nova 11 OLED Original", "Huawei Nova 10 OLED Original",
+                    "Huawei Nova 9 OLED Original"
+                ]
+            },
+            batteries: {
+                iPhone: [
+                    "iPhone 15 Pro Max Battery Original", "iPhone 15 Pro Battery Original", "iPhone 15 Plus Battery Original", "iPhone 15 Battery Original",
+                    "iPhone 14 Pro Max Battery Original", "iPhone 14 Pro Battery Original", "iPhone 14 Plus Battery Original", "iPhone 14 Battery Original",
+                    "iPhone 13 Pro Max Battery Original", "iPhone 13 Pro Battery Original", "iPhone 13 Mini Battery Original",
+                    "iPhone 12 Pro Max Battery Original", "iPhone 12 Pro Battery Original", "iPhone 12 Mini Battery Original",
+                    "iPhone 11 Pro Max Battery Original", "iPhone 11 Pro Battery Original", "iPhone XS Max Battery Original",
+                    "iPhone XS Battery Original", "iPhone X Battery Original", "iPhone SE 2022 Battery Original"
+                ],
+                Samsung: [
+                    "Samsung S24 Ultra Battery Original", "Samsung S24 Plus Battery Original", "Samsung S24 Battery Original",
+                    "Samsung S23 Ultra Battery Original", "Samsung S23 Plus Battery Original", "Samsung S23 Battery Original",
+                    "Samsung S22 Ultra Battery Original", "Samsung S22 Plus Battery Original", "Samsung S22 Battery Original",
+                    "Samsung S21 Ultra Battery Original", "Samsung S21 Plus Battery Original", "Samsung S21 Battery Original",
+                    "Samsung Note 20 Ultra Battery Original", "Samsung Note 20 Battery Original", "Samsung A74 Battery Original",
+                    "Samsung A54 Battery Original", "Samsung A34 Battery Original", "Samsung A24 Battery Original",
+                    "Samsung M54 Battery Original", "Samsung M34 Battery Original"
+                ]
+            },
+            flexes: {
+                iPhone: [
+                    "iPhone 15 Pro Max Charging Flex", "iPhone 15 Pro Charging Flex", "iPhone 15 Plus Charging Flex", "iPhone 15 Charging Flex",
+                    "iPhone 14 Pro Max Charging Flex", "iPhone 14 Pro Charging Flex", "iPhone 14 Plus Charging Flex", "iPhone 14 Charging Flex",
+                    "iPhone 13 Pro Max Charging Flex", "iPhone 13 Pro Charging Flex", "iPhone 13 Mini Charging Flex",
+                    "iPhone 12 Pro Max Charging Flex", "iPhone 12 Pro Charging Flex", "iPhone 12 Mini Charging Flex",
+                    "iPhone 11 Pro Max Charging Flex", "iPhone 11 Pro Charging Flex", "iPhone XS Max Charging Flex",
+                    "iPhone XS Charging Flex", "iPhone X Charging Flex", "iPhone SE 2022 Charging Flex"
+                ],
+                Samsung: [
+                    "Samsung S24 Ultra Charging Flex", "Samsung S24 Plus Charging Flex", "Samsung S24 Charging Flex",
+                    "Samsung S23 Ultra Charging Flex", "Samsung S23 Plus Charging Flex", "Samsung S23 Charging Flex",
+                    "Samsung S22 Ultra Charging Flex", "Samsung S22 Plus Charging Flex", "Samsung S22 Charging Flex",
+                    "Samsung S21 Ultra Charging Flex", "Samsung S21 Plus Charging Flex", "Samsung S21 Charging Flex",
+                    "Samsung Note 20 Ultra Charging Flex", "Samsung Note 20 Charging Flex", "Samsung A74 Charging Flex",
+                    "Samsung A54 Charging Flex", "Samsung A34 Charging Flex", "Samsung A24 Charging Flex",
+                    "Samsung M54 Charging Flex", "Samsung M34 Charging Flex"
+                ]
+            }
+        };
+
+        // Brand Logos (using placeholder URLs or emojis if images not available)
+        const brandLogos = {
+            iPhone: 'https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg', // Apple logo
+            Samsung: 'https://upload.wikimedia.org/wikipedia/commons/2/24/Samsung_Logo.svg', // Samsung logo
+            Oppo: 'https://upload.wikimedia.org/wikipedia/commons/4/43/OPPO_Logo.svg', // Oppo logo
+            Huawei: 'https://upload.wikimedia.org/wikipedia/commons/6/68/Huawei_logo_2021.svg' // Huawei logo
+        };
+
+        // Function to render section as grid
+        // Function to render section as grid
+        function renderSection(sectionName) {
+            const contentDiv = document.getElementById(`${sectionName}-content`);
+            const sectionData = data[sectionName];
+            let html = '';
+
+            // تحديد الإيموجي بناءً على القسم
+            let emoji = '';
+            if (sectionName === 'screens') {
+                emoji = '📱';
+            } else if (sectionName === 'batteries') {
+                emoji = '🔋';
+            } else if (sectionName === 'flexes') {
+                emoji = '⚡';
+            }
+
+            for (const [brand, products] of Object.entries(sectionData)) {
+                const logoSrc = brandLogos[brand] || ''; // Default to empty if no logo
+                html += `<div class="brand-section">
+                        <div class="brand-header">
+                            ${logoSrc ? `<img src="${logoSrc}" alt="شعار ${brand}" class="brand-logo">` : ''}
+                            ${brand}
+                        </div>
+                        <div class="product-grid">`;
+
+                products.forEach(product => {
+                    html += `<div class="product-item">${emoji} ${product}</div>`;
+                });
+
+                html += `</div></div>`;
+            }
+
+            contentDiv.innerHTML = html;
+        }
+
+        // Function to search products
+        // Function to search products
+        function searchProducts() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const searchResultsGrid = document.getElementById('searchResultsGrid');
+            const searchResultsContainer = document.getElementById('searchResults');
+            const noResultsMessage = document.getElementById('noResultsMessage');
+            let resultsHtml = '';
+            let foundResults = false;
+
+            // Hide all regular sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.style.display = 'none';
+            });
+            document.querySelector('.brands').style.display = 'none'; // Hide brand icons too
+
+            if (searchTerm.length > 0) {
+                // Iterate through all categories and brands to find matches
+                for (const category in data) {
+                    let emoji = '';
+                    if (category === 'screens') {
+                        emoji = '📱';
+                    } else if (category === 'batteries') {
+                        emoji = '🔋';
+                    } else if (category === 'flexes') {
+                        emoji = '⚡';
+                    }
+
+                    for (const brand in data[category]) {
+                        data[category][brand].forEach(product => {
+                            if (product.toLowerCase().includes(searchTerm)) {
+                                resultsHtml += `<div class="product-item">${emoji} ${product}</div>`;
+                                foundResults = true;
+                            }
+                        });
+                    }
+                }
+
+                if (foundResults) {
+                    searchResultsGrid.innerHTML = resultsHtml;
+                    searchResultsContainer.style.display = 'block';
+                    noResultsMessage.style.display = 'none';
+                } else {
+                    searchResultsGrid.innerHTML = '';
+                    searchResultsContainer.style.display = 'block';
+                    noResultsMessage.style.display = 'block';
+                }
+            } else {
+                // If search term is empty, hide search results and show regular sections
+                searchResultsGrid.innerHTML = '';
+                searchResultsContainer.style.display = 'none';
+                noResultsMessage.style.display = 'none';
+
+                document.querySelectorAll('.section').forEach(section => {
+                    section.style.display = 'block';
+                });
+                document.querySelector('.brands').style.display = 'flex'; // Show brand icons
+            }
+        }
+
+
+        // Render all sections on load
+        window.addEventListener('load', () => {
+            renderSection('screens');
+            renderSection('batteries');
+            renderSection('flexes');
+
+            // Set active nav item based on scroll position
+            window.addEventListener('scroll', setActiveNavItem);
+            setActiveNavItem();
+        });
+
+        // Scroll to section
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+
+            // Update active nav item
+            const navItems = document.querySelectorAll('.nav-item a');
+            navItems.forEach(item => item.classList.remove('active'));
+            document.querySelector(`.nav-item a[href="#${id}"]`).classList.add('active');
+        }
+
+        // Set active nav item based on scroll position
+        function setActiveNavItem() {
+            const sections = document.querySelectorAll('.section');
+            const navItems = document.querySelectorAll('.nav-item a');
+
+            let currentSection = '';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.scrollY >= sectionTop) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === `#${currentSection}`) {
+                    item.classList.add('active');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
